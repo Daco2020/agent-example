@@ -1,0 +1,37 @@
+# --- 비밀/환경 ---
+.env
+.env.local
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.python-version
+
+# --- uv ---
+# uv.lock 은 커밋함 (재현성)
+
+# --- IDE / OS ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# --- Node / Frontend (Day 5 이후) ---
+node_modules/
+dist/
+.next/
+.turbo/
+
+# --- 런타임 산출물 (구조는 유지, 내용은 무시) ---
+platform-harness/state/projects/*
+!platform-harness/state/projects/.gitkeep
+
+platform-harness/logs/*
+!platform-harness/logs/.gitkeep
+
+platform-harness/outputs/*
+!platform-harness/outputs/.gitkeep

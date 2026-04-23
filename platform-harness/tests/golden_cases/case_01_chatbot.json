@@ -1,0 +1,19 @@
+{
+  "case_id": "case_01_chatbot",
+  "title": "중학생 대상 질문력 향상 챗봇",
+  "source": "scope_v1.1.md line 121-133 (Golden Example)",
+  "input": {
+    "target": "AI를 공부에 활용하지만 질문을 잘 못하는 중학생",
+    "problem": "막연한 질문으로 AI 답변 품질이 낮음",
+    "goal": "질문을 구체적으로 바꿔주는 코칭 챗봇 MVP",
+    "constraints": "마감 5/1, 3명 팀 (A: PM/기획, B: Frontend, C: Tech/AI), 평일 주간, 기획 초안 있음"
+  },
+  "expected_outputs": {
+    "service_brief": "중학생 타깃 + 질문력 코칭 가치 제안 + 첫 5분 시나리오 포함",
+    "mvp_scope": "코칭 1턴 단순 흐름. 가입/결제/멀티턴은 Out of Scope",
+    "user_flow": "입력 → 진단 → 개선안 제시 3~4 화면",
+    "build_plan": "FastAPI + Solar + React, 5/1까지 마일스톤",
+    "qa_plan": "골든 케이스 1건 + 데모 직전 5분 스팟체크"
+  },
+  "notes": "이 케이스 1건이 끊김 없이 도는 게 MVP의 Definition of Done."
+}
