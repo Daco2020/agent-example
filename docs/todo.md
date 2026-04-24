@@ -73,39 +73,51 @@
 
 ## 📅 Day 2 — Service Brief 모범답안 + PM 호출 첫 성공
 
-- [ ] **9-1.** Service Brief "황금 예시" 1장 손작성 → `agents/pm/skills/service_brief/examples/example_01_chatbot.md`
-- [ ] **9-2.** `skill_loader.build_prompt("pm", "service_brief")` 결과를 출력해 검증
-- [ ] **9-3.** Solar에 호출 → 첫 Service Brief 생성 → `outputs/`에 저장
-- [ ] **9-4.** PM(A) 5분 스팟체크 → 프롬프트/예시 보강
-- [ ] **9-5.** worklog `003-Service-Brief-첫-생성.md`
+- [x] **9-1.** Service Brief "황금 예시" 1장 손작성 → `agents/pm/skills/service_brief/examples/example_01_chatbot.md` — worklog 010
+- [x] **9-2.** `skill_loader.build_prompt("pm", "service_brief")` 결과를 출력해 검증 (3,987자, 5개 체크 통과) — worklog 010
+- [x] **9-3.** Solar에 호출 → 첫 Service Brief 생성 → `outputs/case_01_chatbot__service_brief__20260423-143734.md` — worklog 010
+- [x] **9-4.** PM(A) 5분 스팟체크 → 약점 3개 식별 (분량 메모·분 단위·무근거 숫자) — worklog 010
+- [x] **9-5.** worklog 010 작성
+
+### Day 2 후속(잔무) — 다음 세션에 처리
+
+- [x] **9-6.** Service Brief 황금 예시 다듬기 (무근거 숫자 + 메타 메모 제거 / SKILL.md 원칙 2개 추가) — worklog 011
+- [x] **9-7.** 다른 4개 스킬에도 황금 예시 1장씩 (mvp_scope, user_flow, build_plan, qa_plan) — worklog 012
+- [ ] **9-8.** (백로그) Service Brief SKILL.md 분량 가이드 강화 — LLM이 권유형 문장을 약하게 받아 1,840자까지 늘어남
 
 ---
 
 ## 📅 Day 3 — Orchestrator 본 구현 + 5문서 순차 생성
 
-- [ ] **10-1.** `orchestrator/flow.run()` 구현 (5문서 순차 생성)
-- [ ] **10-2.** 자체 점검(self-critique) 1회 추가
-- [ ] **10-3.** State JSON 저장/갱신 동작 확인
-- [ ] **10-4.** `/generate` 라우트 연결
-- [ ] **10-5.** worklog `004-Orchestrator-본구현.md`
+- [x] **10-1.** `orchestrator/flow.run()` 구현 (5문서 순차 생성, 이전 단계 컨텍스트 누적) — worklog 013
+- [x] **10-2.** 자체 점검(self-critique) 1회 추가 (`## 약점 3가지` + `## 수정본` 파싱) — worklog 013
+- [x] **10-3.** State JSON 저장/갱신 동작 확인 (`state/projects/91f97bd4841e.json` 23KB) — worklog 013
+- [x] **10-4.** `/generate` 라우트 연결 (라우트 등록 + 422 검증 정상) — worklog 013
+- [x] **10-5.** worklog 013 작성 (`013-Day3-Orchestrator-본구현.md`)
+
+> **첫 본 실행:** project_id=91f97bd4841e, 67.2초, Solar 10/10 OK, 5문서 모두 v=2.
 
 ---
 
 ## 📅 Day 4 — Validator Layer + 재작업 1회 + Final Check
 
-- [ ] **11-1.** Validator 4종 실제 호출 구현
-- [ ] **11-2.** 실패 시 재작업(최대 1회) 로직
-- [ ] **11-3.** Final Check 3종 (정합성·실행성·교육 효과)
-- [ ] **11-4.** worklog `005-검증-레이어.md`
+- [x] **11-1.** Validator 4종 실제 호출 구현 (`validators/runner.py` + flow.validate_all) — worklog 014
+- [x] **11-2.** 실패 시 재작업(최대 1회) 로직 (retries 카운터로 강제) — worklog 014
+- [x] **11-3.** Final Check 3종 (정합성·실행성·교육 효과) — worklog 014
+- [x] **11-4.** worklog 014 (`014-Day4-Validator-Rework-FinalCheck.md`)
+
+> **첫 풀 실행:** project_id=97ca97da2898, 151.4초, 27회 호출. ux는 재작업으로 통과 전환. education·qa는 1회 한도 후에도 미통과(예상된 동작).
 
 ---
 
 ## 📅 Day 5 — 프론트엔드
 
-- [ ] **12-1.** React 프로젝트 셋업 (`frontend/`)
-- [ ] **12-2.** 입력 폼 (target/problem/goal/constraints 4필드)
-- [ ] **12-3.** 결과 화면 (5문서 탭/아코디언)
-- [ ] **12-4.** worklog `006-프론트엔드.md`
+- [x] **12-1.** React 프로젝트 셋업 — Vite + React 18 + TS 수동 템플릿 (114 packages, 5s) — worklog 015
+- [x] **12-2.** 입력 폼 (target/problem/goal/constraints 4필드, 골든 케이스 기본값) — worklog 015
+- [x] **12-3.** 결과 화면 (5문서 + Validator 4종 + Final 3종, native `<details>` 아코디언) — worklog 015
+- [x] **12-4.** worklog 015 (`015-Day5-React-프론트엔드.md`)
+
+> **빌드:** `npm run build` 265ms, dist 148KB JS / 48KB gzip. TS strict 통과.
 
 ---
 
